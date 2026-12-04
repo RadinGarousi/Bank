@@ -1,3 +1,4 @@
+import main
 from core import app
 
 
