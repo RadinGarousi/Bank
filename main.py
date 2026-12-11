@@ -1,4 +1,4 @@
-from flask import jsonify, request
+from flask import jsonify, request, abort
 
 from core import app
 
@@ -12,3 +12,5 @@ def health():
 @app.route(f"{BASE_URL}/card/submit", methods=["POST"])
 def submit_card():
     payload = request.get_json()
+    if not isinstance(payload, dict) or set(payload) != {"password", "username", "first_name", "last_name", "balance", "card_number"}:
+        return jsonify({"error": "Invalid JSON Structure"}), 400
