@@ -1,4 +1,4 @@
-from flask import jsonify
+from flask import jsonify, request
 
 from core import app
 
@@ -9,4 +9,6 @@ BASE_URL = "/api"
 def health():
     return jsonify({"status": "ok", "version": "1"})
 
-
+@app.route(f"{BASE_URL}/card/submit", methods=["POST"])
+def submit_card():
+    payload = request.get_json()
