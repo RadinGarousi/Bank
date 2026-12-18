@@ -1,13 +1,12 @@
-from flask import Flask, jsonify
+from flask import Flask, Response
 from werkzeug.exceptions import HTTPException
+
+from utils.responses import error_response
 
 
 app = Flask(__name__)
 app.config.from_object('core.config.DevelopmentConfig')
 
 @app.errorhandler(HTTPException)
-def error_handler(error: HTTPException):
-    """
-    Handle HTTP exceptions and return a standardized JSON error response
-    """
-    return jsonify({"error": {"code": error.code, "name": error.name, "description": error.description}}), error.code
+def error_handler(error: HTTPException) -> tuple[Response, int]:
+    return error_response(error.code, f"HTTP_{error.code}", error.description)
