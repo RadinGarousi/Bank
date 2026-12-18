@@ -1,7 +1,7 @@
-from flask import jsonify
+from flask import Response, jsonify
 
 
-def success_response(status_code: int, code: str, message: str, data: dict | None = None):
+def success_response(status_code: int, code: str, message: str, data: dict | None = None) -> tuple[Response, int]:
     """
     Build the standard success response structure.
 
@@ -13,7 +13,7 @@ def success_response(status_code: int, code: str, message: str, data: dict | Non
     return jsonify({"success": True, "code": code, "message": message, "data": data}), status_code
 
 
-def error_response(status_code: int, code: str, message: str, data: dict | None = None):
+def error_response(status_code: int, code: str, message: str, data: dict | None = None) -> tuple[Response, int]:
     """
     Build the standard error response structure. See success_response for what code and message
     mean — identical contract here.
