@@ -26,3 +26,8 @@ def submit_card() -> tuple[Response, int]:
 
     card_storage[payload["username"]] = payload.copy()
     return success_response(200, "card_submitted", "Card submitted successfully")
+
+
+@app.route(f"{BASE_URL}/card/verify", methods=["POST"])
+def verify_card() -> tuple[Response, int]:
+    pass
